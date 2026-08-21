@@ -52,7 +52,7 @@ if REPO_ROOT not in sys.path:
 
 from gpap.sampling.sampler import GPUSampler   # sets expandable_segments
 from gpap.engine.calibrate import default_k_cap
-from scripts.sample_benchmark import cmsgen_sample
+from gpap.benchmark import cmsgen_sample
 from gpap.sampling.metrics import distinct_projections, two_wise_coverage
 from gpap.sampling.pipeline import sample_file as gpap_sample
 
@@ -259,7 +259,7 @@ CIRCUIT_MAX_CLAUSES = 100_000                          # skip any unroll whose C
 CIRCUIT_ITC_QUICK = ["b01", "b03", "b06", "b08", "b10", "b13"]
 
 # Circuit sampler portfolio (the adaptive bandit picks the winner per instance; measured per-config
-# on 22 circuit instances incl. all ISCAS-85, RTX 4080, 2026-07-02 — each entry is the outright
+# on 22 circuit instances incl. all ISCAS-85 — each entry is the outright
 # winner somewhere):
 #   (True, 8, "fused") — v2 fused-trajectory kernel at boosted K_fused: broad deep-circuit winner
 #                        (b07 T=25, b05/b12; strong everywhere the support drives propagation).

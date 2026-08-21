@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
 # Fetch/build everything the GPAP evaluation compares against, and report what is ready.
 #
-#   eval/rivals_setup.sh            # fetch + build everything missing, then print the status table
-#   eval/rivals_setup.sh check      # only print the status table (no network, no builds)
+#   eval/rivals/rivals_setup.sh            # fetch + build everything missing, then print the status table
+#   eval/rivals/rivals_setup.sh check      # only print the status table (no network, no builds)
 #
-# Installs into $GPAP_HOME (default ~/.cache/gpap):
+# Installs into $GPAP_HOME (default <repo>/.gpap):
 #   bin/abc              berkeley-abc  — the `--encoder abc` circuit preprocessor  (scripts/build_abc.sh)
 #   bin/cmsgen           CMSGen + the GPAP eval patch (--nowrite/--statsevery)     (scripts/build_cmsgen.sh)
-#   src/Demotic                      ASP-DAC'25 arXiv 2502.08086  -> eval/rivals_demotic.py
-#   src/Recurrent-CircuitSAT-Sampler MLCAD'25  arXiv 2502.21226   -> eval/rivals_recurrent.py
-#   src/High-Throughput-SAT-Sampler  arXiv 2502.08673 (HTS)       -> eval/rivals_hts.py
+#   src/Demotic                      ASP-DAC'25 arXiv 2502.08086  -> eval/rivals/rivals_demotic.py
+#   src/Recurrent-CircuitSAT-Sampler MLCAD'25  arXiv 2502.21226   -> eval/rivals/rivals_recurrent.py
+#   src/High-Throughput-SAT-Sampler  arXiv 2502.08673 (HTS)       -> eval/rivals/rivals_hts.py
 #
 # The three rivals are PyTorch programs run as subprocesses on the same GPU; nothing is vendored.
 set -uo pipefail
 
-GPAP_HOME="${GPAP_HOME:-$HOME/.cache/gpap}"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+GPAP_HOME="${GPAP_HOME:-$REPO/.gpap}"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$GPAP_HOME/src"
 MODE="${1:-setup}"
@@ -107,4 +108,4 @@ for name in "${!RIVALS[@]}"; do
     fi
 done
 echo
-echo "harnesses: eval/rivals_demotic.py  eval/rivals_recurrent.py  eval/rivals_hts.py"
+echo "harnesses: eval/rivals/rivals_demotic.py  eval/rivals/rivals_recurrent.py  eval/rivals/rivals_hts.py"

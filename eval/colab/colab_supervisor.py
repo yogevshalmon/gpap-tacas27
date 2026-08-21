@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run a long GPAP sweep on a Colab VM that will be taken away before it finishes.
 
-Measured 2026-08-03: a Colab L4 assignment was reclaimed after **1 h 04 m** with the keep-alive
+Measured: a rented GPU assignment was reclaimed after **~1 h** with the keep-alive
 daemon running and no error logged — not idle pruning, just the assignment's lifetime. A 4-hour
 sweep therefore cannot be "launched and collected"; it has to survive the VM dying repeatedly.
 
@@ -16,9 +16,9 @@ So each cycle downloads the result files, and each new VM is seeded with what we
 The remote command must be RESUMABLE (`--resume` on the rival harnesses, `--resume` on
 `gpap bench`) or every restart would redo finished work.
 
-    eval/colab_supervisor.py --session l4riv --gpu L4 \
+    eval/colab/colab_supervisor.py --session l4riv --gpu L4 \
         --tarball /tmp/gpap_src.tgz --bootstrap /tmp/bootstrap.sh \
-        --remote-cmd 'bash eval/colab_rivals_l4.sh' \
+        --remote-cmd 'bash eval/colab/colab_rivals_l4.sh' \
         --remote-dir /content/gpap/.experiments/full_eval/nvidia-l4 \
         --files rivals_demotic_native.json rivals_demotic_miter.json rivals_hts.json \
                 rivals_recurrent_rare.json rivals_recurrent_table.json \
@@ -232,7 +232,7 @@ def main():
                 if not os.path.isfile(local):
                     os.makedirs(os.path.dirname(local) or ".", exist_ok=True)
                     src = spec.split(":", 1)[0]
-                    built = src.replace("/content/prebuilt/", "/root/.cache/gpap/bin/")
+                    built = src.replace("/content/prebuilt/", os.environ.get("GPAP_HOME", "/root/.gpap") + "/bin/")
                     rc, _ = run([COLAB, "download", "-s", args.session, built, local], timeout=900)
                     if rc == 0 and os.path.isfile(local) and os.path.getsize(local) > 0:
                         os.chmod(local, 0o755)

@@ -4,7 +4,7 @@
 Run this before quoting a number anywhere. It is deliberately a CHECKER, not a summariser — it
 answers "is there anything here I would be embarrassed to defend?" and exits non-zero if so.
 
-    eval/verify_artifact.py .experiments/cmsgen_l4_2026-08-03 \\
+    eval/artifact/verify_artifact.py <results-dir> \\
         --rivals .experiments/l4_rivals --uniformity .experiments/uniformity/*.json
 
 Checks, and why each one exists:

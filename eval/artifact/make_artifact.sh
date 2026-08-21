@@ -5,11 +5,11 @@
 # of a results directory does not:
 #   * a MANIFEST with the commit, host, per-file sizes and SHA-256 of every JSON, so a number can
 #     be traced to the exact bytes it came from;
-#   * the VERIFICATION output (eval/verify_artifact.py), so the caveats travel WITH the data
+#   * the VERIFICATION output (eval/artifact/verify_artifact.py), so the caveats travel WITH the data
 #     rather than living only in someone's memory;
 #   * the regeneration commands, so every table can be rebuilt from the JSONs alone.
 #
-#   eval/make_artifact.sh [OUT_DIR]
+#   eval/artifact/make_artifact.sh [OUT_DIR]
 #
 # The data lives OUTSIDE the repo (it is ~9 MB compressed and much larger raw), in
 # `$GPAP_RESULTS` — a sibling directory, default `../gpap-results`. Each dataset is looked up in
@@ -56,15 +56,15 @@ copy() {  # copy <dest-name> <candidate-src>...
 PRIOR="$(ls -d "$RESULTS"/gpap_experiments_l4_* 2>/dev/null | grep -v '\.tar\.gz$' | sort | tail -1)"
 echo "prior archive: ${PRIOR:-none}"
 echo "staging data ..."
-copy gpap_vs_cmsgen_l4          "$PRIOR/gpap_vs_cmsgen_l4"          "$REPO_ROOT/.experiments/cmsgen_l4_2026-08-03"
+copy gpap_vs_cmsgen_l4          "$PRIOR/gpap_vs_cmsgen_l4"          "${CMSGEN_RUN_DIR:-$REPO_ROOT/.experiments/cmsgen_l4}"
 copy gpap_vs_gpu_rivals_l4      "$PRIOR/gpap_vs_gpu_rivals_l4"      "$REPO_ROOT/.experiments/l4_rivals"
 copy reproducibility_recheck_l4 "$PRIOR/reproducibility_recheck_l4" "$REPO_ROOT/.experiments/recheck"
 copy uniformity_l4              "$PRIOR/uniformity_l4"              "$REPO_ROOT/.experiments/uniformity"
 copy uniformity_prior_campaign  "$PRIOR/uniformity_prior_campaign"  "$REPO_ROOT/.experiments/fuzz"
 copy gpap_vs_cmsgen_4080_reference "$PRIOR/gpap_vs_cmsgen_4080_reference" \
      "$REPO_ROOT/.experiments/full_eval/nvidia-geforce-rtx-4080-laptop-gpu"
-# The uniformity-PRICE arm: the same matrix with --allow-soft (eval/colab_cmsgen_soft_l4.sh).
-copy gpap_vs_cmsgen_l4_softarm  "$RESULTS/cmsgen_soft_l4_2026-08-05" \
+# The uniformity-PRICE arm: the same matrix with --allow-soft (eval/colab/colab_cmsgen_soft_l4.sh).
+copy gpap_vs_cmsgen_l4_softarm  "${SOFT_RUN_DIR:-$RESULTS/cmsgen_soft_l4}" \
      "$PRIOR/gpap_vs_cmsgen_l4_softarm" "$REPO_ROOT/.experiments/full_eval/nvidia-l4-soft"
 
 # --- generated tables -------------------------------------------------------------------------
@@ -78,7 +78,7 @@ cp -f "$REPO_ROOT/docs/findings/L4_EVAL_FINDINGS.md" "$STAGE/" 2>/dev/null || tr
 # Run against the STAGED copy, so the verdict describes the bytes actually shipped rather than
 # whatever happens to be in a run directory that may have moved since.
 echo "verifying ..."
-$PY eval/verify_artifact.py "$STAGE/gpap_vs_cmsgen_l4" \
+$PY eval/artifact/verify_artifact.py "$STAGE/gpap_vs_cmsgen_l4" \
     --rivals "$STAGE/gpap_vs_gpu_rivals_l4" \
     --uniformity "$STAGE/uniformity_l4"/*.json "$STAGE/uniformity_prior_campaign/round2.json" \
     > "$STAGE/VERIFICATION.txt" 2>&1
@@ -113,15 +113,15 @@ VERDICT="$(tail -1 "$STAGE/VERIFICATION.txt")"
   echo "## Regenerating every table from this data"
   echo
   echo '```bash'
-  echo "eval/paper_tables.py --cmsgen gpap_vs_cmsgen_l4 \\"
+  echo "eval/artifact/paper_tables.py --cmsgen gpap_vs_cmsgen_l4 \\"
   echo "    --cmsgen-ref gpap_vs_cmsgen_4080_reference \\"
   echo "    --rivals gpap_vs_gpu_rivals_l4 --recheck reproducibility_recheck_l4 \\"
   echo "    --uniformity uniformity_l4/uniformity_campaign.json \\"
   echo "    --soft uniformity_l4/soft_profile.json \\"
   echo "    --out-md RESULTS.md --out-tex tables.tex"
-  echo "eval/soft_price_tables.py --safe gpap_vs_cmsgen_l4 --soft gpap_vs_cmsgen_l4_softarm \\"
+  echo "eval/artifact/soft_price_tables.py --safe gpap_vs_cmsgen_l4 --soft gpap_vs_cmsgen_l4_softarm \\"
   echo "    --out-md SOFT_PRICE.md --out-tex soft_price.tex"
-  echo "eval/verify_artifact.py gpap_vs_cmsgen_l4 --rivals gpap_vs_gpu_rivals_l4"
+  echo "eval/artifact/verify_artifact.py gpap_vs_cmsgen_l4 --rivals gpap_vs_gpu_rivals_l4"
   echo '```'
   echo
   echo "## Files (SHA-256)"

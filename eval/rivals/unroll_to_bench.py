@@ -15,7 +15,7 @@ module_name comes from the FILENAME; single-output modules named 'c17' get targe
 so write the miter as `c17.bench` in a scratch dir and DEMOTIC solves exactly our task.
 
 Usage:
-  PYTHONPATH=. .venv/bin/python eval/unroll_to_bench.py b13.bench out/c17.bench \
+  PYTHONPATH=. .venv/bin/python eval/rivals/unroll_to_bench.py b13.bench out/c17.bench \
       --cycles 25 --seed 5 [--target rare] [--pin-outputs k]
 """
 import argparse
@@ -79,7 +79,7 @@ def write_unrolled_miter(bench_path, out_path, T, seed, pin_outputs=None,
     # shadow must come FIRST and MITER LAST).
     lines.append("MITER_SHADOW = NOT(MITER)")
     header = [f"# unrolled miter of {os.path.basename(bench_path)} T={T} seed={seed} "
-              f"target={target_mode} pins={len(pin)} (gpap eval/unroll_to_bench.py)",
+              f"target={target_mode} pins={len(pin)} (gpap eval/rivals/unroll_to_bench.py)",
               "OUTPUT(MITER_SHADOW)", "OUTPUT(MITER)"]
     with open(out_path, "w") as f:
         f.write("\n".join(header + lines) + "\n")

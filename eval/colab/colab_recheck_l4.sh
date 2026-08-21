@@ -22,7 +22,7 @@ PY="${PYTHON:-python3}"
 OUT="${OUT:-$REPO_ROOT/.experiments/recheck}"
 SCRATCH="$OUT/cnf"
 mkdir -p "$OUT" "$SCRATCH"
-CMSGEN="${CMSGEN:-/root/.cache/gpap/bin/cmsgen}"
+CMSGEN="${CMSGEN:-${GPAP_HOME:-/root/.gpap}/bin/cmsgen}"
 
 CMS_ARGS=()
 if [ -x "$CMSGEN" ] && "$CMSGEN" --help 2>&1 | grep -q -- --nowrite; then

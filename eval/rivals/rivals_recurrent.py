@@ -22,9 +22,9 @@ s*-named branch would index two outputs and break on a single-output module). Th
 then satisfy outputs@t == pattern-of-T for any depth t — still a superset of GPAP's t=T space.
 
 Setup (once): git clone https://github.com/arashardakani/Recurrent-CircuitSAT-Sampler \
-                  ~/.cache/gpap/src/Recurrent-CircuitSAT-Sampler
+                  <repo>/.gpap/src/Recurrent-CircuitSAT-Sampler
 Usage:
-  PYTHONPATH=. .venv/bin/python eval/rivals_recurrent.py b03 b13 s1196 [--rare] [-T 25] \
+  PYTHONPATH=. .venv/bin/python eval/rivals/rivals_recurrent.py b03 b13 s1196 [--rare] [-T 25] \
       [--steps 1] [--output out.json]
 
 Quirks handled: Moore pipelines have no input->output gradient path until the unroll reaches
@@ -48,9 +48,11 @@ import time
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, REPO_ROOT)
 
-from eval.rival_common import VARIANTS, prepare_variant, variant_note   # noqa: E402
+from eval.rivals.rival_common import VARIANTS, prepare_variant, variant_note   # noqa: E402
 
-RIVAL_DEFAULT = os.path.expanduser("~/.cache/gpap/src/Recurrent-CircuitSAT-Sampler")
+from gpap import paths
+
+RIVAL_DEFAULT = str(paths.src_dir() / "Recurrent-CircuitSAT-Sampler")
 # Per-SUBPROCESS wall cap for the rival, default 300 s = 5x the 60 s sampling budget GPAP gets
 # per instance. Deliberately GENEROUS and not symmetric: the rival's wall includes building its
 # PyTorch model, which its OWN metric (unique / model_runtime) excludes, so a tight cap would
@@ -299,7 +301,7 @@ def main():
     ap.add_argument("--output", default=None)
     ap.add_argument("--resume", action="store_true",
                     help="keep the rows already in --output and re-run only what is missing "
-                         "(a rented VM can be reclaimed mid-stage; see eval/colab_supervisor.py)")
+                         "(a rented VM can be reclaimed mid-stage; see eval/colab/colab_supervisor.py)")
     ap.add_argument("--retry-errors", action="store_true",
                     help="with --resume, also re-run rows that previously ERRORED. Off by "
                          "default: a rival timeout is a recorded result and costs the full "
@@ -338,7 +340,7 @@ def main():
         if not os.path.isfile(src0):
             print(f"{name:<10}  no such bench file, skipped")
             continue
-        # BOTH sides get the same circuit (eval/rival_common.py): with 'abc' the rival is handed
+        # BOTH sides get the same circuit (eval/rivals/rival_common.py): with 'abc' the rival is handed
         # the ABC-optimized .bench too, gated by a bit-exact simulation equivalence check.
         src, vinfo = prepare_variant(src0, variant, tmp, cycles=args.cycles,
                                      seed=args.target_seed,

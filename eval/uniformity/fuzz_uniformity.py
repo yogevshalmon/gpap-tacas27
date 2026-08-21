@@ -4,7 +4,7 @@
 The problem with uniformity claims on real instances is that nobody knows the true distribution:
 |S| is astronomical, so every statistic is either a gross-skew heuristic (the `--uniformity fast`
 l2_ratio) or a conditional-sampling certificate at parameters coarse enough to be cheap (Barbarik
-— see `eval/barbarik_gpap.py`, and the note on its sensitivity below). This harness takes the
+— see `eval/uniformity/barbarik_gpap.py`, and the note on its sensitivity below). This harness takes the
 other route: GENERATE small formulas whose entire solution set can be enumerated by brute force,
 so the target distribution is known exactly and a chi-square goodness-of-fit test has real power.
 
@@ -41,10 +41,10 @@ The instance-dependent skew we have actually measured (TV~0.17, on BOTH GPAP and
 orders of magnitude inside that, so Barbarik accepts it by design. Barbarik is the standard
 certificate; this is the sensitive test.
 
-  PYTHONPATH=. .venv/bin/python eval/fuzz_uniformity.py --count 40 \
-      --cmsgen ~/.cache/gpap/bin/cmsgen --out .experiments/fuzz_uniformity.json
+  PYTHONPATH=. .venv/bin/python eval/uniformity/fuzz_uniformity.py --count 40 \
+      --cmsgen .gpap/bin/cmsgen --out .experiments/fuzz_uniformity.json
   # then certify the interesting ones with the standard tester:
-  PYTHONPATH=. .venv/bin/python eval/barbarik_gpap.py --sampler gpap  <keep-dir>/*.cnf
+  PYTHONPATH=. .venv/bin/python eval/uniformity/barbarik_gpap.py --sampler gpap  <keep-dir>/*.cnf
 """
 import argparse
 import json
@@ -505,7 +505,7 @@ def main(argv=None):
     ap.add_argument("--out", default=None, help="write the full result JSON here")
     ap.add_argument("--keep-dir", default=None,
                     help="write every generated instance as DIMACS here (feed them to "
-                         "eval/barbarik_gpap.py for the standard certificate)")
+                         "eval/uniformity/barbarik_gpap.py for the standard certificate)")
     ap.add_argument("--scratch", default=os.environ.get("TMPDIR", "/tmp"))
     args = ap.parse_args(argv)
 

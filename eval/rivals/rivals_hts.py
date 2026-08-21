@@ -14,9 +14,9 @@ functions of the inputs), which is why the shared instances here are our circuit
 their own s15850a/prod circuit CNFs (`c ind` present).
 
 Setup (once):  git clone https://github.com/arashardakani/High-Throughput-SAT-Sampler \
-                   ~/.cache/gpap/src/High-Throughput-SAT-Sampler
+                   <repo>/.gpap/src/High-Throughput-SAT-Sampler
 Usage:
-  PYTHONPATH=. .venv/bin/python eval/rivals_hts.py '.experiments/rival_cnfs/*.cnf' \
+  PYTHONPATH=. .venv/bin/python eval/rivals/rivals_hts.py '.experiments/rival_cnfs/*.cnf' \
       [--steps 10] [--batch 100 1000] [--gpap-n 50000] [--output out.json]
 
 HTS quirks handled here: dataset paths are os.path.join'ed against ITS src/ dir (absolute paths
@@ -31,10 +31,12 @@ import subprocess
 import sys
 import time
 
+from gpap import paths
+
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, REPO_ROOT)
 
-HTS_DEFAULT = os.path.expanduser("~/.cache/gpap/src/High-Throughput-SAT-Sampler")
+HTS_DEFAULT = str(paths.src_dir() / "High-Throughput-SAT-Sampler")
 # Per-SUBPROCESS wall cap for the rival, default 300 s = 5x the 60 s sampling budget GPAP gets
 # per instance. Deliberately GENEROUS and not symmetric: the rival's wall includes building its
 # PyTorch model, which its OWN metric (unique / model_runtime) excludes, so a tight cap would
@@ -114,7 +116,7 @@ def main():
     ap.add_argument("--output", default=None)
     ap.add_argument("--resume", action="store_true",
                     help="keep the rows already in --output and re-run only what is missing "
-                         "(a rented VM can be reclaimed mid-stage; see eval/colab_supervisor.py)")
+                         "(a rented VM can be reclaimed mid-stage; see eval/colab/colab_supervisor.py)")
     ap.add_argument("--retry-errors", action="store_true",
                     help="with --resume, also re-run rows that previously ERRORED. Off by "
                          "default: a rival timeout is a recorded result and costs the full "

@@ -5,8 +5,8 @@
 machines' runs so the question "does our margin depend on the card?" has a number instead of an
 impression.
 
-    eval/rivals_summary.py .experiments/full_eval/nvidia-geforce-rtx-4080-laptop-gpu
-    eval/rivals_summary.py <4080-dir> <l4-dir> --variant raw --markdown
+    eval/rivals/rivals_summary.py .experiments/full_eval/nvidia-geforce-rtx-4080-laptop-gpu
+    eval/rivals/rivals_summary.py <4080-dir> <l4-dir> --variant raw --markdown
 
 Only rows present on BOTH sides at the same (instance, variant) enter a paired geomean, so a
 sub-stage that one machine did not finish cannot tilt the comparison. `--variant raw` is the
@@ -21,8 +21,8 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from eval.paper_tables import gm                                    # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from eval.artifact.paper_tables import gm                                    # noqa: E402
 
 
 # stem -> (key in the row holding the rival's numbers, human label)
@@ -78,7 +78,7 @@ def report_one(d, variant, markdown):
         gz = sum(1 for r in rows.values()
                  if not r["error"] and r["rival"] and not r["gpap"])
         errs = sum(1 for r in rows.values() if r["error"])
-        # Count wins the way eval/paper_tables.py does, or the deck and the paper disagree in
+        # Count wins the way eval/artifact/paper_tables.py does, or the deck and the paper disagree in
         # print. A cell the rival scored ZERO on is an outright win and belongs in BOTH sides of
         # the fraction; a cell WE scored zero on is an outright loss and belongs in the
         # denominator only. Neither has a finite ratio, so neither enters the geomean. Printing

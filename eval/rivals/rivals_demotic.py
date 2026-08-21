@@ -14,7 +14,7 @@ Two modes, because "who wins" depends entirely on whose task is being sampled:
 
   --mode miter   (our task): the GPAP CircuitSAT-sampling instance — T-cycle unroll, ALL outputs
       pinned to a `--target rare` pattern — handed to DEMOTIC as a single-output combinational
-      miter (eval/unroll_to_bench.py, which self-checks p(MITER=1) == the instance's p_accept)
+      miter (eval/rivals/unroll_to_bench.py, which self-checks p(MITER=1) == the instance's p_accept)
       named `c17.bench`, since their c17 branch pins exactly `outputs[-1] = 1`. GPAP samples the
       original instance directly. Same solution set, both sides.
 
@@ -24,10 +24,10 @@ comparable figure is unique_sps_est (raw samples/s x distinct fraction, dedup me
 timing path) and its rate INCLUDES construction. Both generous to them, kept that way.
 
 Setup (once): git clone https://github.com/arashardakani/Demotic \
-                  ~/.cache/gpap/src/Demotic
+                  <repo>/.gpap/src/Demotic
 Usage:
-  PYTHONPATH=. .venv/bin/python eval/rivals_demotic.py --mode native c432 c880 c1355
-  PYTHONPATH=. .venv/bin/python eval/rivals_demotic.py --mode miter b03 b13 s1196 -T 25 \
+  PYTHONPATH=. .venv/bin/python eval/rivals/rivals_demotic.py --mode native c432 c880 c1355
+  PYTHONPATH=. .venv/bin/python eval/rivals/rivals_demotic.py --mode miter b03 b13 s1196 -T 25 \
       --target rare --output .experiments/rivals_demotic_rare.json
 """
 import argparse
@@ -45,11 +45,13 @@ import time
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, REPO_ROOT)
 
-from eval.rival_common import VARIANTS, prepare_variant, variant_note   # noqa: E402
-from eval.rivals_recurrent import reorder_bench, run_gpap          # noqa: E402
-from eval.unroll_to_bench import write_unrolled_miter              # noqa: E402
+from eval.rivals.rival_common import VARIANTS, prepare_variant, variant_note   # noqa: E402
+from eval.rivals.rivals_recurrent import reorder_bench, run_gpap          # noqa: E402
+from eval.rivals.unroll_to_bench import write_unrolled_miter              # noqa: E402
 
-DEMOTIC_DEFAULT = os.path.expanduser("~/.cache/gpap/src/Demotic")
+from gpap import paths
+
+DEMOTIC_DEFAULT = str(paths.src_dir() / "Demotic")
 BENCH_COMB = os.path.join(REPO_ROOT, "benchmarks", "circuits", "bench", "comb")
 BENCH_SEQ = os.path.join(REPO_ROOT, "benchmarks", "circuits", "bench", "seq")
 MITER_ALIAS = "c17"          # their single-output branch: pins outputs[-1] = 1
@@ -259,7 +261,7 @@ def main():
     ap.add_argument("--output", default=None)
     ap.add_argument("--resume", action="store_true",
                     help="keep the rows already in --output and re-run only what is missing "
-                         "(a rented VM can be reclaimed mid-stage; see eval/colab_supervisor.py)")
+                         "(a rented VM can be reclaimed mid-stage; see eval/colab/colab_supervisor.py)")
     ap.add_argument("--retry-errors", action="store_true",
                     help="with --resume, also re-run rows that previously ERRORED. Off by "
                          "default: a rival timeout is a recorded result and costs the full "
@@ -316,7 +318,7 @@ def main():
             print(f"{name:<10}  no such bench file ({src0}), skipped")
             continue
         # BOTH sides get the same circuit: 'abc' hands the rival the ABC-optimized .bench too,
-        # gated by a bit-exact simulation equivalence check (eval/rival_common.py).
+        # gated by a bit-exact simulation equivalence check (eval/rivals/rival_common.py).
         src, vinfo = prepare_variant(src0, variant, tmp, cycles=args.cycles,
                                      seed=args.target_seed, target_mode=args.target)
         if vinfo.get("error"):

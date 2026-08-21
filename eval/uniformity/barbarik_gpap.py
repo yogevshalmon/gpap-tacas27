@@ -16,18 +16,18 @@ Easy", FMCAD'21, Table I), which is what makes a like-for-like comparison possib
 ~1,836 samples per instance instead of the ~70,000 that eps 0.1 / eta 0.9 demands. Note what that
 buys: at eta 1.8 the test only rejects samplers that are 1.8-far in L1, i.e. TV > 0.9. Skew well
 inside that is invisible here BY DESIGN — for a sensitive test on enumerable spaces use
-eval/fuzz_uniformity.py, which measures total variation against the exact solution set.
+eval/uniformity/fuzz_uniformity.py, which measures total variation against the exact solution set.
 
 GPAP is hooked IN-PROCESS (their SolutionRetriever monkeypatched): one CUDA init for the whole
 test instead of a subprocess per call; the SPUR reference keeps their stock ./samplers/spur path.
 CMSGen runs as a subprocess, which is how it is normally invoked.
 
 Setup (once):
-  git clone https://github.com/meelgroup/barbarik ~/.cache/gpap/src/barbarik
-  cd ~/.cache/gpap/src/barbarik && git submodule update --init
+  git clone https://github.com/meelgroup/barbarik <repo>/.gpap/src/barbarik
+  cd <repo>/.gpap/src/barbarik && git submodule update --init
 
 Usage:
-  PYTHONPATH=. .venv/bin/python eval/barbarik_gpap.py <cnf> [<cnf> ...] \
+  PYTHONPATH=. .venv/bin/python eval/uniformity/barbarik_gpap.py <cnf> [<cnf> ...] \
       [--sampler gpap|cmsgen] [--config b8|b1|soft|bsup] [--cmsgen PATH] \
       [--eta 1.8] [--epsilon 0.3] [--delta 0.1] [--seed 1] [--max N] [--barbarik PATH]
 Verdict per instance: "Accept:1 ..." (uniform-consistent at the chosen eta/eps/delta) or
@@ -39,12 +39,14 @@ import subprocess
 import sys
 import tempfile
 
+from gpap import paths
+
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, REPO_ROOT)
 
 # (random_var, B, lookahead), as gpap.sampling.pipeline defines a config. "bsup" is special-cased
 # below: B is set to the size of the sampling set, which makes a chunk exact rejection sampling
-# over the projection (see eval/fuzz_uniformity.py for the measurement that motivates it).
+# over the projection (see eval/uniformity/fuzz_uniformity.py for the measurement that motivates it).
 CONFIGS = {"b8": (True, 8, False), "b1": (True, 1, False), "soft": (True, 8, "soft"),
            "bsup": (True, None, False)}
 
@@ -99,9 +101,9 @@ def main():
     ap.add_argument("cnfs", nargs="+", help="CNF instances (must carry `c ind` sampling sets)")
     ap.add_argument("--sampler", default="gpap", choices=["gpap", "cmsgen"],
                     help="which sampler is under test (the SPUR reference is unchanged)")
-    ap.add_argument("--cmsgen", default=os.path.expanduser("~/.cache/gpap/bin/cmsgen"),
+    ap.add_argument("--cmsgen", default=str(paths.tool("cmsgen")),
                     help="cmsgen binary, for --sampler cmsgen")
-    ap.add_argument("--barbarik", default=os.path.expanduser("~/.cache/gpap/src/barbarik"),
+    ap.add_argument("--barbarik", default=str(paths.src_dir() / "barbarik"),
                     help="path to a meelgroup/barbarik checkout (with submodules)")
     ap.add_argument("--eta", type=float, default=1.8,
                     help="farness to reject, in L1 (CMSGen paper default 1.8 == TV 0.9)")

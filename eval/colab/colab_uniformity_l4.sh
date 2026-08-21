@@ -15,7 +15,7 @@
 #      arms in ONE process on the SAME encoded CNF with the arm order alternated (this hardware's
 #      SM clock swings 615-1710 MHz mid-run, so any other method measures the clock).
 #
-# Both write JSON; eval/paper_tables.py turns them into the paper's uniformity tables.
+# Both write JSON; eval/artifact/paper_tables.py turns them into the paper's uniformity tables.
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -25,7 +25,7 @@ PY="${PYTHON:-python3}"
 
 OUT="${OUT:-$REPO_ROOT/.experiments/uniformity}"
 mkdir -p "$OUT"
-CMSGEN="${CMSGEN:-/root/.cache/gpap/bin/cmsgen}"
+CMSGEN="${CMSGEN:-${GPAP_HOME:-/root/.gpap}/bin/cmsgen}"
 CMS_ARGS=()
 [ -x "$CMSGEN" ] && CMS_ARGS=(--cmsgen "$CMSGEN") \
     || echo "[warn] no cmsgen — uniformity runs GPAP-only (no head-to-head column)" >&2
@@ -37,7 +37,7 @@ echo "########## UNIFORMITY FUZZ (exact oracle)  $(date -Is)"
 # configs: b1/b8 are the shipped ones, `soft` is the opt-in under test, and b16/b32/b64 walk the
 # B ladder that should become EXACTLY uniform once B >= |support| (rejection sampling).
 # pipelines: what a user actually gets from `gpap sample`, with and without --allow-soft.
-$PY eval/fuzz_uniformity.py \
+$PY eval/uniformity/fuzz_uniformity.py \
     --count "$COUNT" --kinds cnf circuit --seeds "$SEEDS" \
     --configs b1 b8 soft b16 b32 b64 \
     --pipelines default circuit circuit+soft \
