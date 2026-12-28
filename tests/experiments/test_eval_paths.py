@@ -1,14 +1,16 @@
 """`eval/paths.py`: the experiments root, the results record outside the checkout, and
 `display_path`, which decides what a shipped provenance header says."""
 import os
+import pathlib
 import subprocess
 import sys
 
 import pytest
 
 from gpap import paths
+from tests.conftest import REPO_ROOT
 
-REPO = paths.repo_root()
+REPO = pathlib.Path(REPO_ROOT)
 
 
 @pytest.mark.parametrize("value", ["~/x", "rel"])
