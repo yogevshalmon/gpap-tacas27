@@ -1,11 +1,11 @@
 # Third-party material
 
-> **Reader:** anyone using or redistributing GPAP — which files here are not GPAP's own, their
-> licences, and what to keep with them.
+> **Reader:** anyone using or redistributing this repository — which files here are not its own,
+> their licences, and what to keep with them.
 
-GPAP's own code and documentation are MIT ([LICENSE](LICENSE)). The `gpap` package and `libgpap`
-contain no third-party code. Everything below keeps its own licence, which the MIT licence does
-not cover.
+The evaluation's own code, documents and measurements are MIT ([LICENSE](LICENSE)). Everything below
+keeps its own licence, which the MIT licence does not cover. gpap is installed, not included; its
+own page is [THIRD_PARTY.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/THIRD_PARTY.md).
 
 ## In this repository
 
@@ -42,13 +42,12 @@ Each is pinned to a commit (the HWMCC'17 archive to a checksum).
 | DEMOTIC, Recurrent-CircuitSAT-Sampler, High-Throughput-SAT-Sampler | `eval/rivals/rivals_setup.sh` | [arashardakani](https://github.com/arashardakani) `f4e8ede`, `b9b048a`, `5cf5888` | none stated |
 | Barbarik (uniformity test) and SPUR, the sampler it ships as a binary | by hand, see `eval/uniformity/barbarik_gpap.py` | [meelgroup/barbarik](https://github.com/meelgroup/barbarik) `2c0a669`; [ZaydH/spur](https://github.com/ZaydH/spur) | MIT; Barbarik's other binaries have their own |
 
-The paper's reproduction archive holds this repository, the campaign data and ITC'99 `b17`–`b22`
+The paper's archive on Zenodo holds gpap, this evaluation, the campaign data and ITC'99 `b17`–`b22`
 (unmodified, beside the EUPL text), and no third-party tools.
 
 ## In the Docker images
 
-The images built from `Dockerfile` and `eval/artifact/Dockerfile`, the artifact's among them,
-redistribute what they install, each under its own licence:
+The images on Zenodo, built from gpap's `Dockerfile` and `eval/artifact/Dockerfile`, redistribute what they install, each under its own licence:
 
 | component | image | licence |
 |---|---|---|
@@ -68,9 +67,6 @@ them.
 - **To build:** Triton (MIT), which bundles NVIDIA's `ptxas` and CUDA headers under NVIDIA's
   licence; CMake; a C++17 compiler.
 - **To run:** the NVIDIA driver (`libcuda`), under NVIDIA's licence.
-
-The random-number generators in `cpp/src/sample.cpp` and `cpp/kernels/bcp.py` re-implement
-xoshiro256** and splitmix64 (Blackman and Vigna, public domain).
 
 Citing a benchmark suite: [benchmarks/circuits/README.md](benchmarks/circuits/README.md) and
 [benchmarks/sampling/README.md](benchmarks/sampling/README.md) list the papers.

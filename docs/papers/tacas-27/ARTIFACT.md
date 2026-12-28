@@ -71,7 +71,7 @@ remove the container (`docker rm gpap-subset`) and run the same command again.
 
 **What is compared.** A sampling rate is a property of the card: the same engine runs 1.82× as
 fast on an A100 and 0.84× on an L4 as on an RTX 4080
-([CROSS_GPU_FINDINGS.md](../../findings/CROSS_GPU_FINDINGS.md)). Asking for our rates back would
+([CROSS_GPU_FINDINGS.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/findings/CROSS_GPU_FINDINGS.md)). Asking for our rates back would
 test the hardware. So the comparison checks what must hold on any machine, and reports the
 rest:
 
@@ -119,18 +119,18 @@ docker run --rm -it --gpus all gpap-artifact:tacas-27 bash
 ```
 
 The tool alone, without the paper, is the image `gpap:<version>` in the same file
-([docs/DOCKER.md](../../DOCKER.md)). To run GPAP on your own circuits and formulas:
+([docs/DOCKER.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/DOCKER.md)). To run GPAP on your own circuits and formulas:
 
 | to | read |
 |---|---|
-| install and use GPAP | [the project README](../../../README.md) |
-| run it in Docker | [docs/DOCKER.md](../../DOCKER.md) |
-| every option of `gpap sample` | [docs/SAMPLING.md](../../SAMPLING.md) |
-| call it from Python | [docs/PYTHON_API.md](../../PYTHON_API.md) |
-| call it from C or C++ | [cpp/README.md](../../../cpp/README.md) |
-| understand the engine | [docs/ENGINE.md](../../ENGINE.md) |
-| run your own comparison fairly | [docs/BENCHMARKING.md](../../BENCHMARKING.md), [docs/EVAL_RUNBOOK.md](../../EVAL_RUNBOOK.md) |
-| change it | [CONTRIBUTING.md](../../../CONTRIBUTING.md) |
+| install and use GPAP | [the project README](https://github.com/yogevshalmon/gpap/blob/v0.3.1/README.md) |
+| run it in Docker | [docs/DOCKER.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/DOCKER.md) |
+| every option of `gpap sample` | [docs/SAMPLING.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/SAMPLING.md) |
+| call it from Python | [docs/PYTHON_API.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/PYTHON_API.md) |
+| call it from C or C++ | [cpp/README.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/cpp/README.md) |
+| understand the engine | [docs/ENGINE.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/ENGINE.md) |
+| run your own comparison fairly | [docs/BENCHMARKING.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/BENCHMARKING.md), [docs/EVAL_RUNBOOK.md](../../EVAL_RUNBOOK.md) |
+| change it | [CONTRIBUTING.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/CONTRIBUTING.md) |
 
 ## Without Docker
 
@@ -187,7 +187,7 @@ The source archive holds:
 | `gpap/`, `cpp/` | the tool: the Python package and the C++ engine |
 | `eval/` | the evaluation: campaign drivers, the harnesses for the compared tools, the table generator, and the artifact image's Dockerfile |
 | `Dockerfile` | the tool image |
-| `docs/` | the documentation; [docs/README.md](../../README.md) is its map |
+| `docs/` | the documentation; [docs/README.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/README.md) is its map |
 | `tests/` | the test suite |
 
 The GPU samplers GPAP is compared with, DEMOTIC and Recurrent-CircuitSAT, state no licence, so

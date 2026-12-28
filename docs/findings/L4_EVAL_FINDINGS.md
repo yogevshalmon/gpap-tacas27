@@ -102,7 +102,7 @@ flagged 0/72, known-TV-0.05 72/72). **`soft` is not a uniform sampler** (median 
 against a 0.040 floor), **B ≥ |support| is exactly uniform**, and **the regime split is real**:
 `gpap:b8` beats CMSGen on circuits (0.0401 vs 0.0945) and loses on random k-CNF (0.40 vs 0.26), so
 never quote a single uniformity number for GPAP
-([UNIFORMITY_FINDINGS.md](UNIFORMITY_FINDINGS.md)).
+([UNIFORMITY_FINDINGS.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/findings/UNIFORMITY_FINDINGS.md)).
 
 **The price of excluding `soft`**: GPAP against itself on 19 sequential circuits (4 vacuous
 excluded) is geomean **0.423×**, `soft` winning the bandit on only 7 of 15, replicated on the 4080

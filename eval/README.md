@@ -52,4 +52,4 @@ which covers the library; CI runs them as a separate step.
 `eval_plots.py` writes a `summary.md` listing every skipped and errored instance — read it before
 quoting a geomean. The exclusion rules (vacuous pins, zero-search cells) live in
 `artifact/paper_tables.py` once; `verify_artifact.py` re-derives the headline from the raw rows.
-Methodology: [`docs/BENCHMARKING.md`](../docs/BENCHMARKING.md).
+Methodology: [`docs/BENCHMARKING.md`](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/BENCHMARKING.md).

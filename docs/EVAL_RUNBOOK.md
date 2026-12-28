@@ -6,7 +6,7 @@
 `eval/run_full_eval.sh` runs every campaign: it drives GPAP, CMSGen and the GPU samplers over a
 benchmark family and writes one row per cell. This guide is for running campaigns of your own. To
 reproduce a paper's numbers, use that paper's artifact instead ([papers/](papers/README.md)); to
-measure without fooling yourself, read [BENCHMARKING.md](BENCHMARKING.md) first.
+measure without fooling yourself, read [BENCHMARKING.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/BENCHMARKING.md) first.
 
 ## 0. The TACAS 2027 submission's protocol
 
@@ -29,12 +29,12 @@ eval/run_full_eval.sh smoke      # about 5 minutes: every stage on one or two in
 gpap info                        # the device and its power state (BENCHMARKING.md §1)
 ```
 
-The engine is the compiled library `libgpap` ([cpp/README.md](../cpp/README.md)) and has no
+The engine is the compiled library `libgpap` ([cpp/README.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/cpp/README.md)) and has no
 Python fallback, so every stage refuses to start without it. CMSGen is built from upstream with
 `scripts/cmsgen_gpap_eval.patch`, which makes the CPU comparison fair (§4). To compare GPUs, pin
 `--k-cap N` and one portfolio on every arm and run several chunks per arm: a free bandit picks
 differently on each machine, and a one-chunk run measures warmup
-([findings/CROSS_GPU_FINDINGS.md](findings/CROSS_GPU_FINDINGS.md)).
+([findings/CROSS_GPU_FINDINGS.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/findings/CROSS_GPU_FINDINGS.md)).
 
 ## 2. Run a family
 
@@ -172,9 +172,9 @@ that layer is in [findings/ARTIFACT_FINDINGS.md](findings/ARTIFACT_FINDINGS.md).
 
 The other campaigns:
 - the kernel A/B (`eval/profiling/kernel_ab.py`,
-  [findings/KERNEL_AB_FINDINGS.md](findings/KERNEL_AB_FINDINGS.md));
+  [findings/KERNEL_AB_FINDINGS.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/findings/KERNEL_AB_FINDINGS.md));
 - the Barbarik uniformity test and the exact-oracle distance fuzz (`eval/uniformity/`,
-  [findings/UNIFORMITY_FINDINGS.md](findings/UNIFORMITY_FINDINGS.md) §4b, §4c, §6);
+  [findings/UNIFORMITY_FINDINGS.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/findings/UNIFORMITY_FINDINGS.md) §4b, §4c, §6);
 - the price of the uniformity-safe default (`eval/profiling/profile_soft_portfolio.py`) and the
   fresh-machine re-check (`eval/colab/colab_recheck_l4.sh`, compared by
   `verify_artifact.py --recheck`), both in [findings/L4_EVAL_FINDINGS.md](findings/L4_EVAL_FINDINGS.md)

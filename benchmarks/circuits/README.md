@@ -36,7 +36,7 @@ Notes:
   and line order. The rivals get our file.
 - **ITC'99**: plain `b<k>.bench` variants (not `_opt`/`_C`/`_r`), committed up to b15 (≤336 KB). Some
   instances have vacuous pins at some depths (every input sequence satisfies the target); the
-  evaluation screens them per row ([docs/BENCHMARKING.md](../../docs/BENCHMARKING.md) §8).
+  evaluation screens them per row ([docs/BENCHMARKING.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/BENCHMARKING.md) §8).
 - **EPFL** circuits are combinational: conversion clamps to T=1; pin a single output
   (`--pin-outputs 1`, DEMOTIC-style), since all outputs of an arithmetic block over-constrain to a
   near-point set.

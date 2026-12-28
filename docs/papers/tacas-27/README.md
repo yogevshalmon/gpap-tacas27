@@ -169,7 +169,7 @@ test did not catch any bias, never that the sampler is proven uniform. "No verdi
 sampler could not deliver what the test asked for, which says something about its coverage and
 nothing about its uniformity. An instance counts only if SPUR, a sampler known to be uniform, is
 accepted on it; of the 68 instances run, 65 are eligible.
-[UNIFORMITY_FINDINGS.md](../../findings/UNIFORMITY_FINDINGS.md) describes both controls.
+[UNIFORMITY_FINDINGS.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/findings/UNIFORMITY_FINDINGS.md) describes both controls.
 
 ## How the paper's numbers are checked
 
@@ -203,7 +203,7 @@ made after the freeze:
   ([RIVAL_FAIRNESS_FINDINGS.md](../../findings/RIVAL_FAIRNESS_FINDINGS.md) §17c).
 - The vacuous-target screen reads each row's own acceptance rate (the same file, §17d).
 - GPAP no longer gives up early when it has found nothing
-  ([UNIFORMITY_FINDINGS.md](../../findings/UNIFORMITY_FINDINGS.md) §4b).
+  ([UNIFORMITY_FINDINGS.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/findings/UNIFORMITY_FINDINGS.md) §4b).
 
 Two shortcuts are recorded in every row they affect. Each rival's batch size, and
 Recurrent-CircuitSAT's starting point, are taken from an earlier campaign's record instead of
