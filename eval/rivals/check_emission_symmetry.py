@@ -26,7 +26,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from eval.paths import display_path  # noqa: E402 — after sys.path
+import gpap  # noqa: E402 — after sys.path
+from eval.paths import display_path  # noqa: E402
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))  # eval/<sub>/ -> repo
 sys.path.insert(0, REPO_ROOT)
@@ -149,7 +150,7 @@ def scan_gpap():
     The rival GPAP arm sets it, which is symmetric only because the pipeline subtracts the
     projection wall — so this re-derives THAT too: the `wall = ...` assignment closing the
     window must subtract `proj_s`."""
-    path = os.path.join(REPO_ROOT, "gpap", "sampling", "pipeline.py")
+    path = os.path.join(os.path.dirname(gpap.__file__), "sampling", "pipeline.py")
     tree = ast.parse(open(path).read())
     ends = [n.lineno for n in ast.walk(tree)
             if isinstance(n, ast.Assign) and any(getattr(t, "id", "") == "wall" for t in n.targets)

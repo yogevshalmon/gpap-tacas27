@@ -1,0 +1,22 @@
+# No package: this repository is run from its root. gpap comes from scripts/install_gpap.sh and the
+# other dependencies from eval/artifact/requirements-artifact.txt.
+[tool.pytest.ini_options]
+testpaths = ["tests/experiments"]
+pythonpath = ["."]
+markers = [
+    "gpu: requires CUDA + a built libgpap (skipped without either)",
+    "core: requires a built libgpap but no GPU",
+    "slow: slow deep-unroll case (c25)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [".gpap"]
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"eval/*" = ["E402"]     # these scripts set sys.path before importing eval

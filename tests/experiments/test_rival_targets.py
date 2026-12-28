@@ -9,6 +9,7 @@ import re
 
 import pytest
 
+import gpap
 from gpap import paths
 from tests.conftest import REPO_ROOT, SEQ_DIR
 
@@ -358,7 +359,7 @@ def test_the_gpap_arm_cache_key_covers_the_python_sampling_layer(tmp_path, monke
     task = {"harness": "t", "cycles": 25}
     before = rc.gpap_cache_key(str(f), task)
 
-    pipe = os.path.join(REPO_ROOT, "gpap", "sampling", "pipeline.py")
+    pipe = os.path.join(os.path.dirname(gpap.__file__), "sampling", "pipeline.py")
     bak = tmp_path / "pipeline.bak"
     shutil.copy(pipe, bak)
     try:
