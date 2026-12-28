@@ -1,0 +1,64 @@
+{
+ "generated": "2026-10-12 13:57",
+ "tools": {
+  "demotic": {
+   "pinned": 1,
+   "pinned_source": "their script/run_sampler_comb.sh",
+   "measured_best": 1,
+   "agrees": true,
+   "cycles": 25,
+   "arms": {
+    "1": {
+     "unique_per_s": 8976641.961760474,
+     "wall_s": 23.03775346900011,
+     "error": null
+    },
+    "10": {
+     "unique_per_s": 1308875.2716882292,
+     "wall_s": 27.602232498000376,
+     "error": null
+    },
+    "paper(10,15)": {
+     "unique_per_s": 1308992.1382516122,
+     "wall_s": 27.694474951000302,
+     "error": null,
+     "steps": 10,
+     "lr": 15.0,
+     "source": "arXiv 2502.08086 \u00a7IV"
+    }
+   }
+  },
+  "recurrent": {
+   "pinned": 1,
+   "pinned_source": "their script/run_sampler_seq.sh",
+   "measured_best": 1,
+   "agrees": true,
+   "cycles": 25,
+   "arms": {
+    "1": {
+     "unique_per_s": 815033.1306915455,
+     "wall_s": 137.60565262299997,
+     "error": null
+    },
+    "5": {
+     "unique_per_s": 159671.60309675703,
+     "wall_s": 126.76673326299988,
+     "error": null
+    },
+    "10": {
+     "unique_per_s": 82156.27095756549,
+     "wall_s": 184.070589035,
+     "error": null
+    },
+    "paper(5,50)": {
+     "unique_per_s": 162798.03680848939,
+     "wall_s": 126.20134357799998,
+     "error": null,
+     "steps": 5,
+     "lr": 50.0,
+     "source": "arXiv 2502.21226 \u00a7IV"
+    }
+   }
+  }
+ }
+}

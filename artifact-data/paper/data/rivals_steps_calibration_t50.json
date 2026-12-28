@@ -1,0 +1,37 @@
+{
+ "generated": "2026-10-12 14:04",
+ "tools": {
+  "recurrent": {
+   "pinned": 1,
+   "pinned_source": "their script/run_sampler_seq.sh",
+   "measured_best": 1,
+   "agrees": true,
+   "cycles": 50,
+   "arms": {
+    "1": {
+     "unique_per_s": 398185.1506819685,
+     "wall_s": 275.4202252089999,
+     "error": null
+    },
+    "5": {
+     "unique_per_s": 77491.96723730268,
+     "wall_s": 345.9666666559997,
+     "error": null
+    },
+    "10": {
+     "unique_per_s": 40389.8353329408,
+     "wall_s": 506.1999055690003,
+     "error": null
+    },
+    "paper(5,50)": {
+     "unique_per_s": 77798.47327011009,
+     "wall_s": 344.45555900699947,
+     "error": null,
+     "steps": 5,
+     "lr": 50.0,
+     "source": "arXiv 2502.21226 \u00a7IV"
+    }
+   }
+  }
+ }
+}

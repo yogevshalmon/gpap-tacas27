@@ -1,0 +1,24 @@
+{
+ "generated": "2026-10-12 14:00",
+ "tools": {
+  "recurrent": {
+   "pinned": 15.0,
+   "pinned_source": "their script/run_sampler_seq.sh",
+   "measured_best": 15.0,
+   "agrees": true,
+   "cycles": null,
+   "arms": {
+    "15.0": {
+     "unique_per_s": 790905.8739986932,
+     "wall_s": 137.12523511200015,
+     "error": null
+    },
+    "50.0": {
+     "unique_per_s": 778742.2933542401,
+     "wall_s": 70.32746815900009,
+     "error": null
+    }
+   }
+  }
+ }
+}

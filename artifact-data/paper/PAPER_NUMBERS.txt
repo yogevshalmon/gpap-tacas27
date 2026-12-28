@@ -1,0 +1,8 @@
+paper     : SAT Sampling at Scale via GPU-based Boolean Constraint Propagation (TACAS 2027, regular tool paper)
+PDF       : the PDF submitted to TACAS 2027
+tables    : regenerated 2026-10-23 18:20
+rows      : measured on NVIDIA L4, engine libgpap 0.3.0+318406dfa9dc3199
+
+163 published values, all reproduced by the generator.
+
+The paper's tables and the campaign agree.

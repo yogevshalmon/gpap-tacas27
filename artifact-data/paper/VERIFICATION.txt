@@ -1,0 +1,38 @@
+==============================================================================
+  OK    rivals_demotic_comb_rare: CMSGen arm on 11/11 measured rows, --nowrite, counts exact
+  OK    rivals_demotic_comb_rare: device soundness re-check ok on 11/11 rows that emitted a model (0 emitted nothing: counted as 'off', not as passing)
+  OK    rivals_demotic_comb_rare: 11/11 rows' kept samples reproduce the pinned outputs through the ORIGINAL circuit (encoder-independent)
+  OK    rivals_demotic_native: CMSGen arm on 11/11 measured rows, --nowrite, counts exact
+  OK    rivals_demotic_native: device soundness re-check ok on 11/11 rows that emitted a model (0 emitted nothing: counted as 'off', not as passing)
+  OK    rivals_demotic_native: 11/11 rows' kept samples reproduce the pinned outputs through the ORIGINAL circuit (encoder-independent)
+  OK    rivals_recurrent_rare: CMSGen arm on 30/30 measured rows, --nowrite, counts exact
+  OK    rivals_recurrent_rare: device soundness re-check ok on 27/27 rows that emitted a model (3 emitted nothing: counted as 'off', not as passing)
+  OK    rivals_recurrent_rare: 28/30 rows' kept samples reproduce the pinned outputs through the ORIGINAL circuit (encoder-independent)
+  OK    rivals_recurrent_rare_t50: CMSGen arm on 30/30 measured rows, --nowrite, counts exact
+  OK    rivals_recurrent_rare_t50: device soundness re-check ok on 26/26 rows that emitted a model (4 emitted nothing: counted as 'off', not as passing)
+  OK    rivals_recurrent_rare_t50: 30/30 rows' kept samples reproduce the pinned outputs through the ORIGINAL circuit (encoder-independent)
+  OK    rivals_recurrent_table: CMSGen arm on 29/29 measured rows, --nowrite, counts exact
+  OK    rivals_recurrent_table: device soundness re-check ok on 28/28 rows that emitted a model (1 emitted nothing: counted as 'off', not as passing)
+  OK    rivals_recurrent_table: 28/29 rows' kept samples reproduce the pinned outputs through the ORIGINAL circuit (encoder-independent)
+  OK    rivals_recurrent_table_t50: CMSGen arm on 30/30 measured rows, --nowrite, counts exact
+  OK    rivals_recurrent_table_t50: device soundness re-check ok on 29/29 rows that emitted a model (1 emitted nothing: counted as 'off', not as passing)
+  OK    rivals_recurrent_table_t50: 29/30 rows' kept samples reproduce the pinned outputs through the ORIGINAL circuit (encoder-independent)
+  OK    rivals: error rows counted, never treated as zero
+  OK    rivals_demotic_native: Table 3 is over the same 10 cells as Table 1 and the identity closes on the printed numbers
+  OK    rivals_demotic_comb_rare: Table 3 is over the same 7 cells as Table 1 and the identity closes on the printed numbers
+  OK    rivals_recurrent_table: Table 3 is over the same 16 cells as Table 1 and the identity closes on the printed numbers
+  OK    rivals_recurrent_rare: Table 3 is over the same 18 cells as Table 1 and the identity closes on the printed numbers
+  OK    rivals_recurrent_table_t50: Table 3 is over the same 15 cells as Table 1 and the identity closes on the printed numbers
+  OK    rivals_recurrent_rare_t50: Table 3 is over the same 16 cells as Table 1 and the identity closes on the printed numbers
+  OK    rivals: every implication counter inside its physical band
+  OK    barbarik: one setting (eps=0.3 eta=1.8 delta=0.1), 65 eligible / 3 control-rejected / 0 control-errored, 4 arms
+  WARN  rivals_recurrent_rare: 4/30 rival runs failed (reported, not folded in as zeros); 3 of them reach Table 2 as failures, the rest are screened first (a vacuous pin or a proved-UNSAT cell is not a rival failure) — quote 3
+  WARN  rivals_recurrent_rare: 4 rival failure(s) pinned from a grants file, NOT re-measured in this campaign (b17, b18, b19, b22) — say so
+  WARN  rivals_recurrent_rare_t50: 10/30 rival runs failed (reported, not folded in as zeros); 9 of them reach Table 2 as failures, the rest are screened first (a vacuous pin or a proved-UNSAT cell is not a rival failure) — quote 9
+  WARN  rivals_recurrent_rare_t50: 10 rival failure(s) pinned from a grants file, NOT re-measured in this campaign (b14, b15, b17, b18, b19, b20, b21, b22, s35932, s38584) — say so
+  WARN  rivals_recurrent_table: 4/30 rival runs failed (reported, not folded in as zeros)
+  WARN  rivals_recurrent_table: 4 rival failure(s) pinned from a grants file, NOT re-measured in this campaign (b17, b18, b19, b22) — say so
+  WARN  rivals_recurrent_table_t50: 10/30 rival runs failed (reported, not folded in as zeros); 9 of them reach Table 2 as failures, the rest are screened first (a vacuous pin or a proved-UNSAT cell is not a rival failure) — quote 9
+  WARN  rivals_recurrent_table_t50: 10 rival failure(s) pinned from a grants file, NOT re-measured in this campaign (b14, b15, b17, b18, b19, b20, b21, b22, s35932, s38584) — say so
+==============================================================================
+27 ok | 8 warnings | 0 failures
