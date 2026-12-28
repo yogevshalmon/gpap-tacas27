@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tables-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The tables, as the README regenerates them
+        run: |
+          pip install matplotlib
+          scripts/install_gpap.sh --no-engine
+          eval/artifact/reproduce.sh tables --out out
+      - name: They equal the committed ones, apart from the date
+        run: |
+          dates='Regenerated [0-9-]* by|"(generated|commit)":'
+          for f in RESULTS.md paper_numbers.json; do
+            diff <(grep -vE "$dates" artifact-data/paper/$f) <(grep -vE "$dates" out/details/$f)
+          done
+          diff artifact-data/paper/VERIFICATION.txt out/details/VERIFICATION.txt
+      - name: Lint and tests
+        # torch: the compared samplers' harnesses and gpap 0.3.1's sampler import it; no GPU needed.
+        run: |
+          pip install ruff pytest python-sat==1.9.dev15
+          pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+          ruff check eval tests
+          pytest -q
