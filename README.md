@@ -31,8 +31,10 @@ The Docker image on Zenodo is the shortest way; [its guide](docs/papers/tacas-27
 to run and how to read it. From this repository, with cmake and a C++17 compiler:
 
 ```bash
+python3 -m venv .venv && . .venv/bin/activate
 pip install -r eval/artifact/requirements-artifact.txt
-eval/artifact/reproduce.sh setup       # builds gpap's engine, fetches the compared samplers
+scripts/install_gpap.sh                # gpap v0.3.1 and its engine, built for this GPU
+eval/artifact/reproduce.sh setup       # the compared samplers, ABC, CMSGen, the large circuits
 eval/artifact/reproduce.sh subset      # or: smoke, full
 ```
 

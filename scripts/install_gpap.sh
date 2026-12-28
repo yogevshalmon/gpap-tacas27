@@ -31,7 +31,7 @@ case "${1:-}" in
 esac
 
 SRC="${GPAP_HOME:-$REPO/.gpap}/src/gpap-$TAG"
-[ -d "$SRC/.git" ] || git clone --quiet --depth 1 --branch "$TAG" "$URL" "$SRC"
+[ -d "$SRC/.git" ] || git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$TAG" "$URL" "$SRC"
 [ "$(git -C "$SRC" rev-parse HEAD)" = "$COMMIT" ] || {
     echo "error: $SRC is not gpap $TAG ($COMMIT); delete it and run this again" >&2; exit 1; }
 PYTHON="$PY" bash "$SRC/scripts/build_core.sh" --install "$@"
