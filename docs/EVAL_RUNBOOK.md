@@ -5,7 +5,7 @@
 
 `eval/run_full_eval.sh` runs every campaign: it drives GPAP, CMSGen and the GPU samplers over a
 benchmark family and writes one row per cell. This guide is for running campaigns of your own. To
-reproduce a paper's numbers, use that paper's artifact instead ([papers/](papers/README.md)); to
+reproduce a paper's numbers, use that paper's artifact instead ([its guide](papers/tacas-27/AE_README.md)); to
 measure without fooling yourself, read [BENCHMARKING.md](https://github.com/yogevshalmon/gpap/blob/v0.3.1/docs/BENCHMARKING.md) first.
 
 ## 0. The TACAS 2027 submission's protocol
@@ -19,11 +19,12 @@ paper's numbers come only from the frozen version.
 ## 1. Setup
 
 ```bash
-git clone https://github.com/yogevshalmon/gpap.git && cd gpap
+git clone https://github.com/yogevshalmon/gpap-tacas27.git && cd gpap-tacas27
 sudo apt-get install -y build-essential cmake zlib1g-dev   # compilers for libgpap, CMSGen and ABC
 python3 -m venv .venv && . .venv/bin/activate
-pip install -e ".[build,dev,eval]"
-eval/rivals/rivals_setup.sh      # fetches the GPU samplers, builds libgpap, ABC and patched CMSGen; all pinned
+pip install -r eval/artifact/requirements-artifact.txt
+scripts/install_gpap.sh          # gpap v0.3.1 and its engine, built for this GPU
+eval/rivals/rivals_setup.sh      # fetches the GPU samplers, builds ABC and patched CMSGen; all pinned
 eval/run_full_eval.sh check      # what is ready; read it before starting
 eval/run_full_eval.sh smoke      # about 5 minutes: every stage on one or two instances
 gpap info                        # the device and its power state (BENCHMARKING.md §1)

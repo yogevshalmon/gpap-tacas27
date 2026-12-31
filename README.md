@@ -28,15 +28,27 @@ It checks the recorded measurements in `artifact-data/paper/data/`, writes the t
 ## Run the comparisons again (NVIDIA GPU)
 
 The Docker image on Zenodo is the shortest way; [its guide](docs/papers/tacas-27/AE_README.md) says what
-to run and how to read it. From this repository, with cmake and a C++17 compiler:
+to run and how to read it. To run from this repository instead, you need:
+
+- an NVIDIA GPU of compute capability 8.0 or newer, with a driver for CUDA 12.8 or later;
+- Python 3.10 or later, git, cmake, make and a C++17 compiler (on Ubuntu:
+  `sudo apt-get install -y git build-essential cmake zlib1g-dev python3-venv`);
+- an internet connection, and about 8 GB of disk.
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r eval/artifact/requirements-artifact.txt
 scripts/install_gpap.sh                # gpap v0.3.1 and its engine, built for this GPU
 eval/artifact/reproduce.sh setup       # the compared samplers, ABC, CMSGen, the large circuits
-eval/artifact/reproduce.sh subset      # or: smoke, full
+eval/artifact/reproduce.sh smoke       # 4 of the paper's 142 cells, a few minutes
 ```
+
+Then run `subset` (66 cells, about 2.5 hours on an NVIDIA L4) or `full` (all 142, about 12 hours) the
+same way. Each step ends by writing `.experiments/artifact/<gpu>-<step>/SUMMARY.txt`, which should hold a
+line that begins with `PASS`, and `ARTIFACT_TIER_COMPLETE`. A stopped step resumes when you run it again.
+Rates depend on the GPU and the CPU;
+[ARTIFACT.md](docs/papers/tacas-27/ARTIFACT.md#re-measuring-on-a-gpu) says what should hold on any
+machine, and what a changed verdict means.
 
 ## What is where
 

@@ -150,7 +150,8 @@ in a virtual environment:
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r eval/artifact/requirements-artifact.txt && pip install -e .
+pip install -r eval/artifact/requirements-artifact.txt
+scripts/install_gpap.sh              # in the source archive, which holds GPAP: pip install -e .
 eval/artifact/reproduce.sh setup     # builds the engine, ABC and CMSGen; fetches the GPU rivals
 eval/artifact/reproduce.sh smoke     # 4 cells, a few minutes
 ```
@@ -161,8 +162,8 @@ requirements without their `torch==` line.
 
 `requirements-artifact.txt` pins the three packages that can move a number: torch, the Triton
 that compiles the kernels, and the SAT solver that decides the `unsat` screen. The image installs
-the same three. In the same environment, `pytest tests -m "not gpu and not slow"` runs the
-tool's own test suite in seconds.
+the same three. In the same environment, `pytest -m "not gpu and not slow"` runs the
+evaluation's tests, and in the source archive the tool's own test suite.
 
 ## What you receive
 
@@ -228,6 +229,16 @@ memory on 63 of the campaign's 141 rows, so a larger card would give GPAP more p
 the rival stays at its recorded batch, again in our favour. The default `--vram-cap l4` holds
 GPAP's memory budget to the 17,280 MiB the L4 run had. It is a ceiling, so it changes nothing on
 a smaller card. `--vram-cap none` measures the card as it is.
+
+The cap holds the budget, not the batch, which can still come out larger on a card with more
+memory. In a full re-run on a 48 GB L40S, GPAP's batch was more than 5% larger than the paper's on
+22 of the 141 rows, and at most 17% larger, slightly in our favour.
+
+**A faster CPU can change the class of `b05`.** A target is *vacuous*, and its cell is left out,
+when a CPU simulation of about two seconds finds no input that misses it. Under our rare target at
+T=25, only about one input in several million misses `b05`'s, so a faster CPU can find one. The cell
+then gets a winner, and `SUMMARY.txt` lists its two verdicts, one against each compared tool, as
+changed.
 
 ### Two shortcuts, both recorded in every row
 

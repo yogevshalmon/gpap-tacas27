@@ -4,7 +4,8 @@
 # file is for one job — re-deriving a published measurement — so here the versions are fixed.
 #
 #   python -m venv .venv && . .venv/bin/activate        # into a virtualenv, never system python
-#   pip install -r eval/artifact/requirements-artifact.txt && pip install -e .
+#   pip install -r eval/artifact/requirements-artifact.txt
+#   scripts/install_gpap.sh                             # gpap itself, at the paper's release
 #
 # WHAT IS PINNED, and why exactly these:
 #   torch       every published row records its build (`gpu.torch` = 2.11.0+cu128), and torch is
