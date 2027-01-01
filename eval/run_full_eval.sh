@@ -324,7 +324,7 @@ stage_plots() {
 }
 
 case "$STAGE" in
-    check)  stage_check ;;
+    check)  stage_check; exit ;;        # a report, not a run: there are no results to list
     smoke)  stage_check; stage_seq; stage_comb; stage_sk; stage_epfl; stage_hwmcc
             stage_rivals; stage_plots ;;
     seq)    stage_seq ;;

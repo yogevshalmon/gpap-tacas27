@@ -23,7 +23,8 @@ here instead, in three tiers:
   the clock said.
 
 Rates are printed as fresh/reference per stage — the card's speed factor, evidence about the
-hardware — and never asserted.
+hardware — and never asserted. So are GPAP's speedups, reference -> fresh, over the cells scored in
+both: a tier that runs part of the campaign has other averages than the paper's tables.
 
 TWO WAYS A CELL CARRIES NO EVIDENCE, both counted rather than folded into agreement:
 `not_remeasured` (the reviewer pinned a recorded rival failure with --honour-recorded-failures,
@@ -81,6 +82,16 @@ def winners(cells):
         else:
             out[(name, variant)] = "us" if (ours or 0) > (theirs or 0) else "them"
     return out
+
+
+def ratios(cells):
+    """{cell: GPAP's rate over the other tool's} over the cells where both scored."""
+    return {(n, v): ours / theirs for n, v, bucket, ours, theirs in cells
+            if bucket == "ok" and ours and theirs}
+
+
+def times(x):
+    return f"{x:,.0f}x" if x >= 100 else f"{x:.2f}x"
 
 
 def rate_pairs(ref_cells, new_cells, which):
@@ -196,8 +207,9 @@ def compare_stage(stem, key, ref_rows, new_rows, report):
     tautological = {c for c in shared if ((new[c].get(key) or {}).get("not_remeasured"))}
     for label, classify in (("vs_cmsgen", rival_cms_cells), ("vs_rival", rival_cells)):
         scored = [c for c in shared if not (label == "vs_rival" and c in tautological)]
-        a = winners(classify([ref[c] for c in scored], key))
-        b = winners(classify([new[c] for c in scored], key))
+        cells_a = list(classify([ref[c] for c in scored], key))
+        cells_b = list(classify([new[c] for c in scored], key))
+        a, b = winners(cells_a), winners(cells_b)
         both = sorted(set(a) & set(b))
         agree = [c for c in both if a[c] == b[c]]
         flips = [(c, a[c], b[c]) for c in both if a[c] != b[c]]
@@ -208,10 +220,19 @@ def compare_stage(stem, key, ref_rows, new_rows, report):
         report["regressed"].extend(
             f"{stem} {c[0]} ({label})" for c, x, y in flips
             if x in ("us", "them") and y in ("gpap0", "gpap_error"))
+        # The same cells on both sides, or the two averages are over different circuits.
+        ra, rb = ratios(cells_a), ratios(cells_b)
+        common = sorted(set(ra) & set(rb))
+        other = label.removeprefix("vs_")
         report["structure"].setdefault(stem, {})[label] = {
             "cells": len(both), "agree": len(agree),
             "pinned_out": len(tautological) if label == "vs_rival" else 0,
-            "differ": [f"{c[0]}: {x} -> {y}" for c, x, y in flips]}
+            "speedup": {"n": len(common), "reference": gm([ra[c] for c in common]),
+                        "fresh": gm([rb[c] for c in common])} if common else None,
+            "differ": [f"{c[0]}: {x} -> {y}"
+                       + (f" (GPAP/{other} {times(ra[c])} -> {times(rb[c])})"
+                          if c in common else "")
+                       for c, x, y in flips]}
 
     # 4. rates, reported only
     for label, classify, which in (("gpap", rival_cms_cells, "ours"),
@@ -295,6 +316,12 @@ def main():
                   + (f", {v['pinned_out']} pinned not scored" if v.get("pinned_out") else ""))
             for d in v["differ"][:6]:
                 print(f"                {d}")
+        sp = {label.removeprefix("vs_"): v["speedup"]
+              for label, v in sorted(report["structure"].get(stem, {}).items()) if v["speedup"]}
+        if sp:
+            print("   speedup  : " + "  ".join(
+                f"GPAP/{k} {times(v['reference'])} -> {times(v['fresh'])} (n={v['n']})"
+                for k, v in sp.items()) + "   [reference -> this run, the same cells]")
         r = report["rates"].get(stem, {})
         if r:
             print("   speed    : " + "  ".join(

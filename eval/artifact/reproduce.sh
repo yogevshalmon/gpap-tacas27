@@ -345,7 +345,7 @@ step_after_run() {
           printf '  - %s\n' "${FAILED[@]}"; } | tee -a "$SUMMARY"
         rc=1
     fi
-    printf '\nThe comparison cell by cell is details/COMPARISON.txt; the rows, the tables of this run\nand the logs are in details/ too.\n' \
+    printf '\ndetails/COMPARISON.txt compares each stage with the paper, with the speedups of both over the\nsame cells. The rows, tables and logs of this run are in details/ too.\n' \
         >>"$SUMMARY"
     return "$rc"
 }

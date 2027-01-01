@@ -1,6 +1,7 @@
 """The artifact's steps, run on hand-built rows: what a reader is shown, and where files go.
 
   * the comparator names a changed verdict in its closing block, which a tier's SUMMARY.txt is;
+  * it gives the speedups of both runs over the same cells, and of a changed cell by itself;
   * a bare `reproduce.sh compare` shows every missing stage and leaves SUMMARY.txt to the tier;
   * the packager reads the tables where `reproduce.sh tables` writes them;
   * the packager resolves a relative output directory where it was typed, not in the checkout;
@@ -42,6 +43,24 @@ def test_a_changed_verdict_is_named_in_the_closing_block(tmp_path):
     closing = r.stdout.split(RULE)[-1]
     assert "1 DIFFER" in closing, r.stdout
     assert "c432" in closing, f"the flipped cell is not named in the closing block:\n{closing}"
+
+
+def test_speedups_are_over_the_cells_both_runs_scored(tmp_path):
+    """A part of the campaign has other averages than the paper's tables, so the report gives both
+    runs' speedup over the cells that both scored: c17, which the other tool scored only in the
+    reference, is in neither. A changed verdict carries its two ratios, which show a near-tie."""
+    _stage(tmp_path / "ref", "demotic_native",
+           [_row(80.0, 10.0), _row(9.0, 10.0, "c499"), _row(5000.0, 1.0, "c17")])
+    _stage(tmp_path / "new", "demotic_native",
+           [_row(200.0, 10.0), _row(11.0, 10.0, "c499"), _row(5000.0, 0.0, "c17")])
+    r = subprocess.run([sys.executable, str(ARTIFACT / "compare_campaign.py"),
+                        str(tmp_path / "ref"), str(tmp_path / "new")],
+                       capture_output=True, text=True)
+    # sqrt(8 * 0.9) and sqrt(20 * 1.1)
+    assert "GPAP/rival 2.68x -> 4.69x (n=2)" in r.stdout, r.stdout
+    closing = r.stdout.split(RULE)[-1]
+    assert "c499: them -> us (GPAP/rival 0.90x -> 1.10x)" in closing, closing
+    assert "c17: us -> rival0\n" in closing, closing
 
 
 def test_a_bare_compare_shows_missing_stages_and_leaves_the_summary_to_the_tier(tmp_path):
