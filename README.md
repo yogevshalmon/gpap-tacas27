@@ -15,8 +15,12 @@ itself, start from its own repository, which has moved on since.
 
 ## Regenerate the paper's tables (no GPU, about a minute)
 
+This needs git and Python 3.10 or later, with its `venv` module (on Ubuntu:
+`sudo apt-get install -y git python3-venv`).
+
 ```bash
-python3 -m venv .venv && . .venv/bin/activate      # Python 3.10 or later
+git clone https://github.com/yogevshalmon/gpap-tacas27.git && cd gpap-tacas27
+python3 -m venv .venv && . .venv/bin/activate
 pip install matplotlib
 scripts/install_gpap.sh --no-engine
 eval/artifact/reproduce.sh tables --out out
@@ -33,19 +37,23 @@ to run and how to read it. To run from this repository instead, you need:
 - an NVIDIA GPU of compute capability 8.0 or newer, with a driver for CUDA 12.8 or later;
 - Python 3.10 or later, git, cmake, make and a C++17 compiler (on Ubuntu:
   `sudo apt-get install -y git build-essential cmake zlib1g-dev python3-venv`);
-- an internet connection, and about 8 GB of disk.
+- an internet connection, and about 10 GB of disk.
+
+In the clone:
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r eval/artifact/requirements-artifact.txt
 scripts/install_gpap.sh                # gpap v0.3.1 and its engine, built for this GPU
-eval/artifact/reproduce.sh setup       # the compared samplers, ABC, CMSGen, the large circuits
+eval/artifact/reproduce.sh setup       # the compared samplers, ABC, CMSGen, the large circuits: a few minutes
 eval/artifact/reproduce.sh smoke       # 4 of the paper's 142 cells, a few minutes
 ```
 
 Then run `subset` (66 cells, about 2.5 hours on an NVIDIA L4) or `full` (all 142, about 12 hours) the
-same way. Each step ends by writing `.experiments/artifact/<gpu>-<step>/SUMMARY.txt`, which should hold a
-line that begins with `PASS`, and `ARTIFACT_TIER_COMPLETE`. A stopped step resumes when you run it again.
+same way. Each of the three ends by writing `.experiments/artifact/<gpu>-<step>/SUMMARY.txt`, which should
+hold a line that begins with `PASS`, and `ARTIFACT_TIER_COMPLETE`. A stopped step resumes when you run it
+again. The engine of gpap v0.3.1 calls itself `libgpap 0.3.0`; that is the right one.
+
 Rates depend on the GPU and the CPU;
 [ARTIFACT.md](docs/papers/tacas-27/ARTIFACT.md#re-measuring-on-a-gpu) says what should hold on any
 machine, and what a changed verdict means.

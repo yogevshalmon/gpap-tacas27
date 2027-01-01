@@ -19,14 +19,14 @@ paper's numbers come only from the frozen version.
 ## 1. Setup
 
 ```bash
+sudo apt-get install -y git build-essential cmake zlib1g-dev python3-venv
 git clone https://github.com/yogevshalmon/gpap-tacas27.git && cd gpap-tacas27
-sudo apt-get install -y build-essential cmake zlib1g-dev   # compilers for libgpap, CMSGen and ABC
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r eval/artifact/requirements-artifact.txt
 scripts/install_gpap.sh          # gpap v0.3.1 and its engine, built for this GPU
 eval/rivals/rivals_setup.sh      # fetches the GPU samplers, builds ABC and patched CMSGen; all pinned
-eval/run_full_eval.sh check      # what is ready; read it before starting
-eval/run_full_eval.sh smoke      # about 5 minutes: every stage on one or two instances
+eval/run_full_eval.sh check      # what is ready: no line should say MISSING
+eval/run_full_eval.sh smoke      # 5 to 10 minutes, every stage on one or two instances
 gpap info                        # the device and its power state (BENCHMARKING.md §1)
 ```
 

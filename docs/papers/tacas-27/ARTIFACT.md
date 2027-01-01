@@ -65,8 +65,10 @@ states the protocol in full.
 ## Re-measuring on a GPU
 
 `subset` and `full` (the artifact README gives the commands) write `SUMMARY.txt`, the verdict, and
-beside it `details/`: `COMPARISON.txt`, the comparison cell by cell, and this run's own rows, its
-`RESULTS.md` and the logs. `docker stop gpap-subset` stops a tier, and a stopped tier resumes:
+beside it `details/`: `COMPARISON.txt`, the comparison stage by stage, and this run's own rows, its
+`RESULTS.md` and the logs. After `subset`, read the speedups in `COMPARISON.txt`, which gives the
+paper's and this run's over the same cells: the averages in this `RESULTS.md` are over fewer
+circuits than the PDF's. `docker stop gpap-subset` stops a tier, and a stopped tier resumes:
 remove the container (`docker rm gpap-subset`) and run the same command again.
 
 **What is compared.** A sampling rate is a property of the card: the same engine runs 1.82× as
@@ -79,12 +81,26 @@ rest:
 |---|---|---|
 | **the same formula in each cell** | `n_vars`, `n_clauses`, `support`, the encoder and `pin_check_ok` match exactly | the two runs did not measure the same thing, usually because of a different `abc` build |
 | **soundness** | no emitted model falsifies a clause, and every kept sample replays through the original circuit | a real bug, against the paper's central claim |
-| **the same verdicts** | which tool won each cell, and how each cell was classified | the conclusion did not survive the change of hardware, unless the GPU sampler stepped down to a smaller batch on that cell ([Hardware](#hardware)) |
-| *rates* | this card's speed relative to ours, per stage, in `details/COMPARISON.txt` | nothing: it describes the machine |
+| **the same verdicts** | which tool won each cell, and how each cell was classified | see "A changed verdict" below |
+| *rates* | this card's speed relative to ours, and the speedups, per stage, in `details/COMPARISON.txt` | nothing: it describes the machine |
 
 The tier fails if a formula differs, if a sample is unsound, if fewer cells ran than the tier
 sets out to run, or if any step fails. A changed verdict does not fail it; the `PASS` line then
 says how many verdicts differ, and `SUMMARY.txt` names them.
+
+**A changed verdict.** `SUMMARY.txt` writes it as `c499: them -> us (GPAP/rival 0.86x -> 1.18x)`: the
+paper's verdict, then this run's, with both speedups where both tools scored. (The Docker image on
+Zenodo is older and prints no speedups, here or in `COMPARISON.txt`.) `us` means GPAP was faster,
+`them` the other tool; `rival0` (`cms0` for CMSGen) that the other tool found no sample and GPAP
+did, `gpap0` the reverse. Any other word is the reason a cell has no winner, such as `vacuous`.
+
+- **Both speedups are near 1.** The cell is a near-tie, which the speed of the card or the CPU can
+  turn. On an L40S, `c499`, `c1355` and `b10` turned in GPAP's favour.
+- **`us -> rival0`** is the same winner: the other sampler found a few samples in one run, none in
+  the other (`c880`).
+- **The sampler stepped down to a smaller batch**, or the cell is `b05`: see [Hardware](#hardware).
+- **Anything else**, above all a clear win that turned, is a conclusion of the paper that did not
+  hold on your machine.
 
 **What each tier costs.** These are estimates, built from the recorded time of every cell plus a
 measured overhead the rows do not carry (start-up, the ABC pass and its equivalence check, the

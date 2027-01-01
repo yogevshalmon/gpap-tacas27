@@ -97,7 +97,7 @@ re-measured cell with the paper's and checks what must hold on any machine: the 
 every sample sound, and the same verdict (which tool won). When it ends, `out/subset/SUMMARY.txt`
 (or `out/full/`) has a line that begins `PASS — 66 cells compared: same formulas, sound samples`
 (142 for `full`), then `ARTIFACT_TIER_COMPLETE`; `details/COMPARISON.txt` beside it compares
-every cell. A stopped tier resumes: `docker rm gpap-subset` (or `gpap-full`), then the same
+each stage. A stopped tier resumes: `docker rm gpap-subset` (or `gpap-full`), then the same
 command again.
 
 ### Reading the results

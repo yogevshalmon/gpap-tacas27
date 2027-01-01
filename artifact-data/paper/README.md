@@ -17,8 +17,7 @@ and what it should print.
 | `data/barbarik/*.jsonl` | the Barbarik uniformity test, one file per sampler tested, behind Table 4b |
 | `data/MANIFEST.sha256` | a hash of every file in `data/`; `tables` checks it before generating anything |
 | `RESULTS.md`, `paper_numbers.json`, `PAPER_NUMBERS.txt`, `VERIFICATION.txt` | the tables, the paper's numbers, their check against the PDF, and the publishability gate, as generated when the archive was built |
-| `emission_audit.txt` | the audit that no tool was timed while writing samples out, generated on a machine that had the rivals' source |
-| `plots/` | the figures; Figure 1 of the paper is `plots/sps_scatter_cmsgen.pdf` |
+| `plots/` | the figures; Figure 3 of the paper is `plots/sps_scatter_cmsgen.pdf` |
 
 ## Where the data comes from
 
@@ -35,7 +34,7 @@ The campaign follows the paper's protocol (`docs/EVAL_RUNBOOK.md` §0) with thre
   nothing.
 - **Vacuous targets are screened per row** (§17d).
 
-Two shortcuts, both recorded in every row they affect (`README-ARTIFACT.md` explains them):
+Two shortcuts, both recorded in every row they affect ([ARTIFACT.md](../../docs/papers/tacas-27/ARTIFACT.md#two-shortcuts-both-recorded-in-every-row) explains them):
 - **Batch sizes are pinned.** Each rival's batch size, and Recurrent-CircuitSAT's
   `start_point`, are read from `eval/rivals/grants/l4_protocol_20260904.json`. Extracting them
   again from these rows reproduces that file exactly.

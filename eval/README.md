@@ -44,8 +44,7 @@ apart. Gated by tests/repo/test_suite_hygiene.py.
 
 ## Tests
 
-`pytest tests/experiments` runs this layer's tests. They are not part of the default `pytest` run,
-which covers the library; CI runs them as a separate step.
+`pytest` runs this layer's tests, and so does CI. The library's own tests are in gpap's repository.
 
 ## Reading a number before quoting it
 
